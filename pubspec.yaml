@@ -1,0 +1,41 @@
+name: kumkum_papusu
+description: A beautiful Flutter app with Kumkum Papusu theme
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=2.19.0 <3.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # state management
+  flutter_riverpod: ^2.6.1
+
+  # images / files
+  image_picker: ^1.2.1
+  file_selector: ^1.1.0
+
+  # PDF + printing
+  pdf: ^3.11.0
+  printing: ^5.10.0
+
+  # date formatting
+  intl: ^0.18.1
+
+  # other existing packages
+  url_launcher: ^6.3.2
+  video_player: ^2.8.2
+  share_plus: ^10.0.0
+  carousel_slider: ^4.2.1
+  file_picker: ^10.3.7
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/gifs/money_wallet.gif
