@@ -30,6 +30,7 @@ dependencies:
   share_plus: ^10.0.0
   carousel_slider: ^4.2.1
   file_picker: ^10.3.7
+  shared_preferences: ^2.0.0
 
 dev_dependencies:
   flutter_test:
@@ -39,3 +40,4 @@ flutter:
   uses-material-design: true
   assets:
     - assets/gifs/money_wallet.gif
+    # note: assets/products removed (do not add an assets/products entry)

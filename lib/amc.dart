@@ -123,7 +123,7 @@ class _AMCPageState extends State<AMCPage> {
       {
         'name': 'Washing Machine',
         'status': 'Expiring',
-        'visits': '2/3',
+        'visits': '1/3',
         'expiring': true,
         'image':
             'https://images.unsplash.com/photo-1581578017427-22f9f1a6c6df?auto=format&fit=crop&w=800&q=60',

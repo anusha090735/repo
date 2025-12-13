@@ -1,7 +1,4 @@
-// android/settings.gradle.kts
-
 pluginManagement {
-    // Read flutter SDK path from local.properties
     val flutterSdkPath =
         run {
             val properties = java.util.Properties()
@@ -11,7 +8,6 @@ pluginManagement {
             flutterSdkPath
         }
 
-    // Include Flutter tools
     includeBuild("$flutterSdkPath/packages/flutter_tools/gradle")
 
     repositories {
@@ -25,10 +21,10 @@ pluginManagement {
 plugins {
     id("dev.flutter.flutter-plugin-loader") version "1.0.0"
 
-    // Match AGP to Gradle 8.7 — use 8.7.0
-    id("com.android.application") version "8.7.0" apply(false)
+    // Updated AGP — MUST be 8.9.1
+    id("com.android.application") version "8.9.1" apply(false)
 
-    // Kotlin plugin version compatible with AGP 8.7.x
+    // Kotlin plugin
     id("org.jetbrains.kotlin.android") version "2.2.21" apply(false)
 }
 

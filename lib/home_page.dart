@@ -18,6 +18,7 @@ import 'games.dart';    // <-- Games page import
 // Import MPL and AMC pages so we can navigate to them from Services page
 import 'mpl.dart';
 import 'amc.dart';
+import 'grocery.dart'; 
 
 class HomePage extends StatefulWidget {
   final AuthService authService;
@@ -1201,77 +1202,95 @@ class _HomePageState extends State<HomePage>
           ),
           const SizedBox(height: 12),
 
-          Row(
-            children: [
-              Expanded(
-                child: _buildOptionCard(
-                  title: 'Lucky Draws',
-                  icon: Icons.card_giftcard_rounded,
-                  color: const Color(0xFFC21807),
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const LuckyDrawsPage(),
-                      ),
-                    );
-                  },
-                ),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: _buildOptionCard(
-                  title: 'Cashbacks',
-                  icon: Icons.savings_rounded,
-                  color: const Color(0xFFFF9800),
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const CashbackPage(),
-                      ),
-                    );
-                  },
-                ),
-              ),
-            ],
-          ),
+          // --- Quick Options grid (3 columns) ---
+          const SizedBox(height: 12),
+          // --- Quick Options grid (2 columns) ---
+GridView.count(
+  crossAxisCount: 2, // two items per row
+  crossAxisSpacing: 12,
+  mainAxisSpacing: 12,
+  shrinkWrap: true,
+  physics: const NeverScrollableScrollPhysics(),
+  childAspectRatio: 0.95,
+  children: [
+    // Lucky Draws
+    _buildOptionCard(
+      title: 'Lucky Draws',
+      icon: Icons.card_giftcard_rounded,
+      color: const Color(0xFFC21807),
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const LuckyDrawsPage()),
+        );
+      },
+    ),
+
+    // Cashbacks
+    _buildOptionCard(
+      title: 'Cashbacks',
+      icon: Icons.savings_rounded,
+      color: const Color(0xFFFF9800),
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const CashbackPage()),
+        );
+      },
+    ),
+
+    // Services (opens slide route)
+    _buildOptionCard(
+      title: 'Services',
+      icon: Icons.build_circle_rounded,
+      color: const Color(0xFF6A1B1A),
+      onTap: () {
+        Navigator.of(context).push(_createRouteToServices());
+      },
+    ),
+
+    // Schemes
+    _buildOptionCard(
+      title: 'Schemes',
+      icon: Icons.event_note_rounded,
+      color: const Color(0xFF8B0000),
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const SchemesPage()),
+        );
+      },
+    ),
+
+    // Products
+    _buildOptionCard(
+      title: 'Products',
+      icon: Icons.shopping_bag_rounded,
+      color: const Color(0xFFFFC107),
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const ProductsPage()),
+        );
+      },
+    ),
+
+    // Grocery Kits
+    _buildOptionCard(
+      title: 'Grocery Kits',
+      icon: Icons.shopping_cart_rounded,
+      color: const Color(0xFF388E3C),
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const GroceryPage()),
+        );
+      },
+    ),
+  ],
+),
+
           const SizedBox(height: 16),
-          Row(
-            children: [
-              Expanded(
-                child: _buildOptionCard(
-                  title: 'Schemes',
-                  icon: Icons.event_note_rounded,
-                  color: const Color(0xFF8B0000),
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const SchemesPage(),
-                      ),
-                    );
-                  },
-                ),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: _buildOptionCard(
-                  title: 'Products',
-                  icon: Icons.shopping_bag_rounded,
-                  color: const Color(0xFFFFC107),
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const ProductsPage(),
-                      ),
-                    );
-                  },
-                ),
-              ),
-            ],
-          ),
 
           const SizedBox(height: 32),
 
