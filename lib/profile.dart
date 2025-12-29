@@ -66,6 +66,9 @@ class _ProfilePageState extends State<ProfilePage> {
   // Wallet amount
   double _walletBalance = 12500.50;
 
+  // Profile data
+  Map<String, dynamic>? _profileData;
+
   @override
   void initState() {
     super.initState();
@@ -75,6 +78,8 @@ class _ProfilePageState extends State<ProfilePage> {
 
     _nameController = TextEditingController(text: username);
     _emailController = TextEditingController(text: email);
+
+    _loadProfileData();
   }
 
   @override
@@ -90,6 +95,26 @@ class _ProfilePageState extends State<ProfilePage> {
     _accountNumberController.dispose();
     _ifscController.dispose();
     super.dispose();
+  }
+
+  Future<void> _loadProfileData() async {
+    if (widget.authService.currentUserId != null) {
+      _profileData = await widget.authService.getProfile(widget.authService.currentUserId!);
+      if (_profileData != null) {
+        setState(() {
+          _nameController.text = _profileData!['name'] ?? _nameController.text;
+          _emailController.text = _profileData!['email'] ?? _emailController.text;
+          _dobController.text = _profileData!['dob'] ?? '';
+          _mobileController.text = _profileData!['mobile'] ?? '';
+          _addressLineController.text = _profileData!['address'] ?? _addressLineController.text;
+          _cityController.text = _profileData!['city'] ?? _cityController.text;
+          _pincodeController.text = _profileData!['pincode'] ?? _pincodeController.text;
+          _bankNameController.text = _profileData!['bank_name'] ?? _bankNameController.text;
+          _accountNumberController.text = _profileData!['account_number'] ?? _accountNumberController.text;
+          _ifscController.text = _profileData!['ifsc'] ?? _ifscController.text;
+        });
+      }
+    }
   }
 
   Future<void> _pickProfileImage() async {
@@ -113,6 +138,82 @@ class _ProfilePageState extends State<ProfilePage> {
         ),
       ),
     );
+  }
+
+  Future<void> _saveProfileInfo() async {
+    if (widget.authService.currentUserId == null) return;
+
+    final Map<String, dynamic> data = {
+      'name': _nameController.text.trim(),
+      'email': _emailController.text.trim(),
+      'dob': _dobController.text.trim(),
+      'mobile': _mobileController.text.trim(),
+    };
+
+    bool success;
+    if (_profileData == null) {
+      data['user_id'] = widget.authService.currentUserId;
+      success = await widget.authService.createProfile(data);
+    } else {
+      success = await widget.authService.updateProfile(widget.authService.currentUserId!, data);
+    }
+
+    if (success) {
+      _showSavedSnackBar('Profile details saved successfully');
+      _loadProfileData(); // reload to update _profileData
+    } else {
+      _showSavedSnackBar('Failed to save profile details');
+    }
+  }
+
+  Future<void> _saveAddress() async {
+    if (widget.authService.currentUserId == null) return;
+
+    final Map<String, dynamic> data = {
+      'address': _addressLineController.text.trim(),
+      'city': _cityController.text.trim(),
+      'pincode': _pincodeController.text.trim(),
+    };
+
+    bool success;
+    if (_profileData == null) {
+      data['user_id'] = widget.authService.currentUserId;
+      success = await widget.authService.createProfile(data);
+    } else {
+      success = await widget.authService.updateProfile(widget.authService.currentUserId!, data);
+    }
+
+    if (success) {
+      _showSavedSnackBar('Address updated successfully');
+      _loadProfileData();
+    } else {
+      _showSavedSnackBar('Failed to update address');
+    }
+  }
+
+  Future<void> _saveBankDetails() async {
+    if (widget.authService.currentUserId == null) return;
+
+    final Map<String, dynamic> data = {
+      'bank_name': _bankNameController.text.trim(),
+      'account_number': _accountNumberController.text.trim(),
+      'ifsc': _ifscController.text.trim(),
+    };
+
+    bool success;
+    if (_profileData == null) {
+      data['user_id'] = widget.authService.currentUserId;
+      success = await widget.authService.createProfile(data);
+    } else {
+      success = await widget.authService.updateProfile(widget.authService.currentUserId!, data);
+    }
+
+    if (success) {
+      _showSavedSnackBar('Bank details saved successfully');
+      _loadProfileData();
+    } else {
+      _showSavedSnackBar('Failed to save bank details');
+    }
   }
 
   Future<void> _callSupport() async {
@@ -442,9 +543,7 @@ class _ProfilePageState extends State<ProfilePage> {
         SizedBox(
           width: double.infinity,
           child: ElevatedButton(
-            onPressed: () {
-              _showSavedSnackBar('Profile details saved successfully');
-            },
+            onPressed: _saveProfileInfo,
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFFC21807),
               padding: const EdgeInsets.symmetric(vertical: 14),
@@ -519,9 +618,7 @@ class _ProfilePageState extends State<ProfilePage> {
         SizedBox(
           width: double.infinity,
           child: ElevatedButton(
-            onPressed: () {
-              _showSavedSnackBar('Address updated successfully');
-            },
+            onPressed: _saveAddress,
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFFC21807),
               padding: const EdgeInsets.symmetric(vertical: 14),
@@ -595,9 +692,7 @@ class _ProfilePageState extends State<ProfilePage> {
         SizedBox(
           width: double.infinity,
           child: ElevatedButton(
-            onPressed: () {
-              _showSavedSnackBar('Bank details saved successfully');
-            },
+            onPressed: _saveBankDetails,
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFFC21807),
               padding: const EdgeInsets.symmetric(vertical: 14),

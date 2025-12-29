@@ -18,14 +18,16 @@ class _SignupPageState extends State<SignupPage> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
+
   bool _isLoading = false;
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
 
-  void _signup() async {
+  Future<void> _signup() async {
     if (!_formKey.currentState!.validate()) return;
 
-    if (_passwordController.text != _confirmPasswordController.text) {
+    if (_passwordController.text.trim() !=
+        _confirmPasswordController.text.trim()) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Passwords do not match'),
@@ -39,16 +41,26 @@ class _SignupPageState extends State<SignupPage> {
 
     try {
       final success = await widget.authService.signUp(
-        _nameController.text,
-        _emailController.text,
-        _passwordController.text,
+        _nameController.text.trim(),
+        _emailController.text.trim(),
+        _passwordController.text.trim(),
       );
 
+      if (!mounted) return;
+
       if (success) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Account created successfully'),
+            backgroundColor: Colors.green,
+          ),
+        );
+
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
-            builder: (context) => HomePage(authService: widget.authService),
+            builder: (context) =>
+                HomePage(authService: widget.authService),
           ),
         );
       } else {
@@ -62,13 +74,24 @@ class _SignupPageState extends State<SignupPage> {
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('An error occurred'),
+          content: Text('Something went wrong. Please try again'),
           backgroundColor: Colors.red,
         ),
       );
     } finally {
-      setState(() => _isLoading = false);
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
     }
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _emailController.dispose();
+    _passwordController.dispose();
+    _confirmPasswordController.dispose();
+    super.dispose();
   }
 
   @override
@@ -83,11 +106,12 @@ class _SignupPageState extends State<SignupPage> {
             child: Column(
               children: [
                 const SizedBox(height: 40),
+
                 Container(
                   width: 100,
                   height: 100,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFC21807),
+                  decoration: const BoxDecoration(
+                    color: Color(0xFFC21807),
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
@@ -96,7 +120,9 @@ class _SignupPageState extends State<SignupPage> {
                     color: Colors.white,
                   ),
                 ),
+
                 const SizedBox(height: 30),
+
                 const Text(
                   'Create Account',
                   style: TextStyle(
@@ -105,7 +131,9 @@ class _SignupPageState extends State<SignupPage> {
                     color: Color(0xFFC21807),
                   ),
                 ),
+
                 const SizedBox(height: 40),
+
                 TextFormField(
                   controller: _nameController,
                   decoration: const InputDecoration(
@@ -113,21 +141,24 @@ class _SignupPageState extends State<SignupPage> {
                     border: OutlineInputBorder(),
                   ),
                   validator: (value) {
-                    if (value == null || value.isEmpty) {
+                    if (value == null || value.trim().isEmpty) {
                       return 'Please enter your name';
                     }
                     return null;
                   },
                 ),
+
                 const SizedBox(height: 20),
+
                 TextFormField(
                   controller: _emailController,
+                  keyboardType: TextInputType.emailAddress,
                   decoration: const InputDecoration(
                     labelText: 'Email',
                     border: OutlineInputBorder(),
                   ),
                   validator: (value) {
-                    if (value == null || value.isEmpty) {
+                    if (value == null || value.trim().isEmpty) {
                       return 'Please enter your email';
                     }
                     if (!value.contains('@')) {
@@ -136,7 +167,9 @@ class _SignupPageState extends State<SignupPage> {
                     return null;
                   },
                 ),
+
                 const SizedBox(height: 20),
+
                 TextFormField(
                   controller: _passwordController,
                   obscureText: _obscurePassword,
@@ -144,7 +177,11 @@ class _SignupPageState extends State<SignupPage> {
                     labelText: 'Password',
                     border: const OutlineInputBorder(),
                     suffixIcon: IconButton(
-                      icon: Icon(_obscurePassword ? Icons.visibility_off : Icons.visibility),
+                      icon: Icon(
+                        _obscurePassword
+                            ? Icons.visibility_off
+                            : Icons.visibility,
+                      ),
                       onPressed: () {
                         setState(() {
                           _obscurePassword = !_obscurePassword;
@@ -162,7 +199,9 @@ class _SignupPageState extends State<SignupPage> {
                     return null;
                   },
                 ),
+
                 const SizedBox(height: 20),
+
                 TextFormField(
                   controller: _confirmPasswordController,
                   obscureText: _obscureConfirmPassword,
@@ -170,10 +209,15 @@ class _SignupPageState extends State<SignupPage> {
                     labelText: 'Confirm Password',
                     border: const OutlineInputBorder(),
                     suffixIcon: IconButton(
-                      icon: Icon(_obscureConfirmPassword ? Icons.visibility_off : Icons.visibility),
+                      icon: Icon(
+                        _obscureConfirmPassword
+                            ? Icons.visibility_off
+                            : Icons.visibility,
+                      ),
                       onPressed: () {
                         setState(() {
-                          _obscureConfirmPassword = !_obscureConfirmPassword;
+                          _obscureConfirmPassword =
+                              !_obscureConfirmPassword;
                         });
                       },
                     ),
@@ -185,14 +229,17 @@ class _SignupPageState extends State<SignupPage> {
                     return null;
                   },
                 ),
+
                 const SizedBox(height: 30),
+
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: _isLoading ? null : _signup,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFFC21807),
-                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      padding:
+                          const EdgeInsets.symmetric(vertical: 16),
                     ),
                     child: _isLoading
                         ? const SizedBox(
@@ -206,7 +253,9 @@ class _SignupPageState extends State<SignupPage> {
                         : const Text('Create Account'),
                   ),
                 ),
+
                 const SizedBox(height: 20),
+
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -216,7 +265,9 @@ class _SignupPageState extends State<SignupPage> {
                         Navigator.pushReplacement(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => LoginPage(authService: widget.authService),
+                            builder: (context) => LoginPage(
+                              authService: widget.authService,
+                            ),
                           ),
                         );
                       },

@@ -516,40 +516,40 @@ class _HomePageState extends State<HomePage>
                         ),
                         const SizedBox(width: 10),
                         GestureDetector(
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => ProfilePage(
-                                  authService: widget.authService,
-                                ),
-                              ),
-                            );
-                          },
-                          child: Container(
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              border:
-                                  Border.all(color: Colors.white, width: 2),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withOpacity(0.1),
-                                  blurRadius: 10,
-                                  spreadRadius: 2,
-                                ),
-                              ],
-                            ),
-                            child: const CircleAvatar(
-                              radius: 22,
-                              backgroundColor: Colors.white,
-                              child: Icon(
-                                Icons.person_rounded,
-                                color: Color(0xFFC21807),
-                                size: 26,
-                              ),
-                            ),
-                          ),
-                        ),
+  onTap: () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ProfilePage(
+          authService: widget.authService,
+        ),
+      ),
+    );
+  },
+  child: Container(
+    decoration: BoxDecoration(
+      shape: BoxShape.circle,
+      border: Border.all(color: Colors.white, width: 2),
+      boxShadow: [
+        BoxShadow(
+          color: Colors.black.withOpacity(0.1),
+          blurRadius: 10,
+          spreadRadius: 2,
+        ),
+      ],
+    ),
+    child: const CircleAvatar(
+      radius: 22,
+      backgroundColor: Colors.white,
+      child: Icon(
+        Icons.person_rounded,
+        color: Color(0xFFC21807),
+        size: 26,
+      ),
+    ),
+  ),
+),
+
                       ],
                     ),
                   ],
@@ -726,15 +726,17 @@ class _HomePageState extends State<HomePage>
             if (isLogout) {
               _logout();
             } else if (title == 'Profile') {
-              if (_isDrawerOpen) _toggleDrawer();
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) =>
-                      ProfilePage(authService: widget.authService),
-                ),
-              );
-            } else if (title == 'My Entries') {
+  if (_isDrawerOpen) _toggleDrawer();
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => ProfilePage(
+        authService: widget.authService,
+      ),
+    ),
+  );
+}
+else if (title == 'My Entries') {
               if (_isDrawerOpen) _toggleDrawer();
               Navigator.push(
                 context,

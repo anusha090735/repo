@@ -29,6 +29,7 @@ class _LoginPageState extends State<LoginPage>
   @override
   void initState() {
     super.initState();
+
     _animationController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1000),
@@ -59,7 +60,10 @@ class _LoginPageState extends State<LoginPage>
     super.dispose();
   }
 
-  void _login() async {
+  // ----------------------------
+  // LOGIN USING BACKEND CREDENTIALS
+  // ----------------------------
+  Future<void> _login() async {
     if (!_formKey.currentState!.validate()) return;
 
     setState(() => _isLoading = true);
@@ -76,15 +80,18 @@ class _LoginPageState extends State<LoginPage>
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
-            builder: (context) => HomePage(authService: widget.authService),
+            builder: (context) =>
+                HomePage(authService: widget.authService),
           ),
         );
       } else {
-        _showError('Invalid credentials. Please try again.');
+        _showError(
+          'Invalid email or password.\nPlease check your signup details.',
+        );
       }
     } catch (e) {
       if (!mounted) return;
-      _showError('An error occurred. Please try again.');
+      _showError('Unable to login. Please try again.');
     } finally {
       if (mounted) {
         setState(() => _isLoading = false);
@@ -161,7 +168,6 @@ class _LoginPageState extends State<LoginPage>
 
                     const SizedBox(height: 32),
 
-                    // App Name
                     const Text(
                       'pasupu and kumkum',
                       style: TextStyle(
@@ -174,16 +180,15 @@ class _LoginPageState extends State<LoginPage>
                     const SizedBox(height: 8),
 
                     Text(
-                      'Welcome back!',
+                      'Login with your signup credentials',
                       style: TextStyle(
                         fontSize: 16,
-                        color: Colors.white.withOpacity(0.8),
+                        color: Colors.white.withOpacity(0.85),
                       ),
                     ),
 
                     const SizedBox(height: 40),
 
-                    // Login Form Card
                     Card(
                       elevation: 10,
                       color: const Color(0xFFF5F5DC),
@@ -198,6 +203,8 @@ class _LoginPageState extends State<LoginPage>
                             children: [
                               TextFormField(
                                 controller: _emailController,
+                                keyboardType:
+                                    TextInputType.emailAddress,
                                 decoration: InputDecoration(
                                   labelText: 'Email',
                                   prefixIcon: const Icon(
@@ -205,21 +212,15 @@ class _LoginPageState extends State<LoginPage>
                                     color: Color(0xFFC21807),
                                   ),
                                   border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(12),
+                                    borderRadius:
+                                        BorderRadius.circular(12),
                                   ),
                                   filled: true,
                                   fillColor: Colors.white,
-                                  focusedBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(12),
-                                    borderSide: const BorderSide(
-                                      color: Color(0xFFC21807),
-                                      width: 2,
-                                    ),
-                                  ),
                                 ),
-                                keyboardType: TextInputType.emailAddress,
                                 validator: (value) {
-                                  if (value == null || value.isEmpty) {
+                                  if (value == null ||
+                                      value.trim().isEmpty) {
                                     return 'Please enter your email';
                                   }
                                   if (!value.contains('@')) {
@@ -245,29 +246,26 @@ class _LoginPageState extends State<LoginPage>
                                       _obscurePassword
                                           ? Icons.visibility_off
                                           : Icons.visibility,
-                                      color: const Color(0xFFC21807),
+                                      color:
+                                          const Color(0xFFC21807),
                                     ),
                                     onPressed: () {
                                       setState(() {
-                                        _obscurePassword = !_obscurePassword;
+                                        _obscurePassword =
+                                            !_obscurePassword;
                                       });
                                     },
                                   ),
                                   border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(12),
+                                    borderRadius:
+                                        BorderRadius.circular(12),
                                   ),
                                   filled: true,
                                   fillColor: Colors.white,
-                                  focusedBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(12),
-                                    borderSide: const BorderSide(
-                                      color: Color(0xFFC21807),
-                                      width: 2,
-                                    ),
-                                  ),
                                 ),
                                 validator: (value) {
-                                  if (value == null || value.isEmpty) {
+                                  if (value == null ||
+                                      value.isEmpty) {
                                     return 'Please enter your password';
                                   }
                                   if (value.length < 6) {
@@ -286,8 +284,10 @@ class _LoginPageState extends State<LoginPage>
                                     Navigator.push(
                                       context,
                                       MaterialPageRoute(
-                                        builder: (context) => ForgotPasswordPage(
-                                          authService: widget.authService,
+                                        builder: (context) =>
+                                            ForgotPasswordPage(
+                                          authService:
+                                              widget.authService,
                                         ),
                                       ),
                                     );
@@ -308,18 +308,24 @@ class _LoginPageState extends State<LoginPage>
                                 width: double.infinity,
                                 height: 56,
                                 child: ElevatedButton(
-                                  onPressed: _isLoading ? null : _login,
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: const Color(0xFFC21807),
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(12),
+                                  onPressed:
+                                      _isLoading ? null : _login,
+                                  style:
+                                      ElevatedButton.styleFrom(
+                                    backgroundColor:
+                                        const Color(0xFFC21807),
+                                    shape:
+                                        RoundedRectangleBorder(
+                                      borderRadius:
+                                          BorderRadius.circular(12),
                                     ),
                                   ),
                                   child: _isLoading
                                       ? const SizedBox(
                                           width: 24,
                                           height: 24,
-                                          child: CircularProgressIndicator(
+                                          child:
+                                              CircularProgressIndicator(
                                             strokeWidth: 2,
                                             color: Colors.white,
                                           ),
@@ -328,7 +334,8 @@ class _LoginPageState extends State<LoginPage>
                                           'Login',
                                           style: TextStyle(
                                             fontSize: 18,
-                                            fontWeight: FontWeight.w600,
+                                            fontWeight:
+                                                FontWeight.w600,
                                             color: Colors.white,
                                           ),
                                         ),
@@ -338,19 +345,23 @@ class _LoginPageState extends State<LoginPage>
                               const SizedBox(height: 24),
 
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.center,
                                 children: [
                                   const Text(
                                     "Don't have an account? ",
-                                    style: TextStyle(color: Colors.grey),
+                                    style:
+                                        TextStyle(color: Colors.grey),
                                   ),
                                   TextButton(
                                     onPressed: () {
                                       Navigator.push(
                                         context,
                                         MaterialPageRoute(
-                                          builder: (context) => SignupPage(
-                                            authService: widget.authService,
+                                          builder: (context) =>
+                                              SignupPage(
+                                            authService:
+                                                widget.authService,
                                           ),
                                         ),
                                       );
@@ -358,8 +369,10 @@ class _LoginPageState extends State<LoginPage>
                                     child: const Text(
                                       'Sign Up',
                                       style: TextStyle(
-                                        color: Color(0xFFFF9800),
-                                        fontWeight: FontWeight.bold,
+                                        color:
+                                            Color(0xFFFF9800),
+                                        fontWeight:
+                                            FontWeight.bold,
                                       ),
                                     ),
                                   ),
